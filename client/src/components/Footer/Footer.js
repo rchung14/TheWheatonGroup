@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Icon from '../Icon/Icon';
 import './Footer.css';
 
 const Footer = () => (
@@ -27,6 +28,14 @@ const Footer = () => (
         <div className="footer__contact">
           <a href="mailto:will@wheaton-group.com">will@wheaton-group.com</a>
           <a href="tel:+16097077128">(609) 707-7128</a>
+          <a
+            href="https://www.linkedin.com/company/the-wheaton-group-llc/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer__social"
+          >
+            <Icon name="linkedin" size={18} /> LinkedIn
+          </a>
         </div>
       </div>
 

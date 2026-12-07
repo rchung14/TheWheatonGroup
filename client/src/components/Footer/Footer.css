@@ -54,6 +54,12 @@
   gap: 10px;
 }
 
+.footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .footer__divider {
   height: 1px;
   background-color: rgba(255, 255, 255, 0.15);
