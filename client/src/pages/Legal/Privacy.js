@@ -2,7 +2,6 @@ import React from 'react';
 import './Legal.css';
 import { Link } from 'react-router-dom';
 import Seo from '../../components/Seo/Seo';
-import SectionEyebrow from '../../components/SectionEyebrow/SectionEyebrow';
 
 const Privacy = () => (
   <main className="legal">
@@ -14,7 +13,6 @@ const Privacy = () => (
     {/* Page hero - navy bar */}
     <section className="page-hero">
       <div className="container">
-        <SectionEyebrow />
         <h1>Privacy Policy.</h1>
         <p className="page-hero__breadcrumb">
           <Link to="/">Home</Link> / Privacy Policy
@@ -23,7 +21,7 @@ const Privacy = () => (
     </section>
 
     <section className="section">
-      <div className="container legal-content">
+      <div className="container container--measure legal-content">
         <p className="legal-updated">Last updated: July 13, 2026</p>
 
         <h2>Who We Are</h2>

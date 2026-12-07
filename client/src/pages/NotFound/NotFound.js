@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../../components/Seo/Seo';
-import SectionEyebrow from '../../components/SectionEyebrow/SectionEyebrow';
 import Button from '../../components/Button/Button';
 
 const NotFound = () => {
@@ -16,7 +15,6 @@ const NotFound = () => {
       {/* Page hero - navy bar */}
       <section className="page-hero">
         <div className="container">
-          <SectionEyebrow>404</SectionEyebrow>
           <h1>Page Not Found.</h1>
           <p className="page-hero__breadcrumb">
             <Link to="/">Home</Link> / 404

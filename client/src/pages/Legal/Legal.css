@@ -1,7 +1,5 @@
-/* Shared layout for legal pages (Privacy Policy, Accessibility Statement) */
-.legal-content {
-  max-width: var(--container-text);
-}
+/* Shared layout for legal pages (Privacy Policy, Accessibility Statement).
+   Measure comes from .container--measure so the copy lines up with the gutter. */
 
 .legal-content h2 {
   font-size: 24px;

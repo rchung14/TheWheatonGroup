@@ -22,10 +22,7 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* Article-width body */
-.jobpage-body {
-  max-width: var(--container-text);
-}
+/* Article-width body - measure comes from .container--measure */
 
 .jobpage-body p {
   color: var(--gray-mid);

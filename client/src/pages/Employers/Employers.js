@@ -2,7 +2,6 @@ import React from 'react';
 import './Employers.css';
 import Seo from '../../components/Seo/Seo';
 import { Link } from 'react-router-dom';
-import SectionEyebrow from '../../components/SectionEyebrow/SectionEyebrow';
 import Button from '../../components/Button/Button';
 import Icon from '../../components/Icon/Icon';
 
@@ -78,7 +77,6 @@ export const Employers = () => {
       {/* Page hero - navy bar */}
       <section className="page-hero">
         <div className="container">
-          <SectionEyebrow />
           <h1>Hire the Right Candidate, Guaranteed.</h1>
           <p className="page-hero__intro">
             From federal sector contractors to professional services firms, we
@@ -94,7 +92,6 @@ export const Employers = () => {
       {/* Value props - 3-up cards */}
       <section className="section">
         <div className="container">
-          <SectionEyebrow>How We Help</SectionEyebrow>
           <h2>Recruiting That Fits the Way You Hire.</h2>
           <div className="employers-props__grid">
             {VALUE_PROPS.map(({ icon, title, body }) => (
@@ -113,7 +110,6 @@ export const Employers = () => {
       {/* How it works - 4 steps with photos */}
       <section className="section section--off-white">
         <div className="container">
-          <SectionEyebrow>How It Works</SectionEyebrow>
           <h2>Four Steps to Your Next Hire.</h2>
           <div className="employers-steps__grid">
             {STEPS.map(({ image, srcSet, width, height, alt, title, body }, index) => (
@@ -142,7 +138,6 @@ export const Employers = () => {
       {/* CTA banner */}
       <section className="cta-banner">
         <div className="container cta-banner__inner">
-          <SectionEyebrow>Get Started</SectionEyebrow>
           <h2>Ready to build your team?</h2>
           <p>
             Tell us about the role, and we&rsquo;ll bring you a curated

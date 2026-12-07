@@ -1,4 +1,6 @@
-/* Mission - serif pull quote + article-width copy */
+/* Mission - serif pull quote + article-width copy.
+   Nested inside .container so the copy stays flush with the gutter the other
+   sections use instead of being re-centered at its own narrower width. */
 .about-mission {
   max-width: var(--container-text);
 }

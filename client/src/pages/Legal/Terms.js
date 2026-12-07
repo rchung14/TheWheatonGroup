@@ -2,7 +2,6 @@ import React from 'react';
 import './Legal.css';
 import { Link } from 'react-router-dom';
 import Seo from '../../components/Seo/Seo';
-import SectionEyebrow from '../../components/SectionEyebrow/SectionEyebrow';
 
 const Terms = () => (
   <main className="legal">
@@ -14,7 +13,6 @@ const Terms = () => (
     {/* Page hero - navy bar */}
     <section className="page-hero">
       <div className="container">
-        <SectionEyebrow />
         <h1>Terms of Service.</h1>
         <p className="page-hero__breadcrumb">
           <Link to="/">Home</Link> / Terms of Service
@@ -23,7 +21,7 @@ const Terms = () => (
     </section>
 
     <section className="section">
-      <div className="container legal-content">
+      <div className="container container--measure legal-content">
         <p className="legal-updated">Last updated: July 20, 2026</p>
 
         <h2>Agreement to Terms</h2>

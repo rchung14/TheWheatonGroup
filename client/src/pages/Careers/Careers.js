@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Careers.css";
 import Seo from "../../components/Seo/Seo";
 import { API_BASE_URL } from "../../config";
-import SectionEyebrow from "../../components/SectionEyebrow/SectionEyebrow";
 import Button from "../../components/Button/Button";
 import Icon from "../../components/Icon/Icon";
 
@@ -141,7 +140,6 @@ export const Careers = () => {
       {/* Page hero - navy bar */}
       <section className="page-hero">
         <div className="container">
-          <SectionEyebrow>Careers</SectionEyebrow>
           <h1>Browse Opportunities.</h1>
           <p className="page-hero__breadcrumb">
             <Link to="/">Home</Link> / Careers
@@ -328,7 +326,6 @@ export const Careers = () => {
       {/* Candidate CTA */}
       <section className="cta-banner">
         <div className="container cta-banner__inner">
-          <SectionEyebrow>Candidates</SectionEyebrow>
           <h2>Don&rsquo;t see the right role?</h2>
           <p>
             Submit your resume and we&rsquo;ll keep you in mind as new

@@ -2,7 +2,6 @@ import React from 'react';
 import './AboutUs.css';
 import Seo from '../../components/Seo/Seo';
 import { Link } from 'react-router-dom';
-import SectionEyebrow from '../../components/SectionEyebrow/SectionEyebrow';
 import Button from '../../components/Button/Button';
 import Icon from '../../components/Icon/Icon';
 
@@ -59,7 +58,6 @@ export const AboutUs = () => {
       {/* Page hero - navy bar */}
       <section className="page-hero">
         <div className="container">
-          <SectionEyebrow>About The Wheaton Group, LLC</SectionEyebrow>
           <h1>About Us</h1>
           <p className="page-hero__breadcrumb">
             <Link to="/">Home</Link> / About Us
@@ -69,28 +67,28 @@ export const AboutUs = () => {
 
       {/* Mission statement */}
       <section className="section">
-        <div className="container about-mission">
-          <SectionEyebrow>Our Mission</SectionEyebrow>
-          <h2 className="about-mission__quote">
-            A real partner. Personalized hiring solutions.
-          </h2>
-          <p>
-            At The Wheaton Group, LLC, hiring the right people is the whole
-            job. We work closely with each company to learn its needs, culture,
-            and goals before we start a search.
-          </p>
-          <p>
-            We connect organizations with professionals who have the right
-            skills and fit the team&rsquo;s values. By focusing on long-term fit
-            over volume, we help companies build teams that last.
-          </p>
+        <div className="container">
+          <div className="about-mission">
+            <h2 className="about-mission__quote">
+              A real partner. Personalized hiring solutions.
+            </h2>
+            <p>
+              At The Wheaton Group, LLC, hiring the right people is the whole
+              job. We work closely with each company to learn its needs,
+              culture, and goals before we start a search.
+            </p>
+            <p>
+              We connect organizations with professionals who have the right
+              skills and fit the team&rsquo;s values. By focusing on long-term
+              fit over volume, we help companies build teams that last.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* What sets us apart */}
       <section className="section section--off-white">
         <div className="container">
-          <SectionEyebrow>What Sets Us Apart</SectionEyebrow>
           <h2>Built on Relationships, Measured by Results.</h2>
           <div className="about-diff__grid">
             {DIFFERENTIATORS.map(({ icon, title, body }) => (
@@ -109,7 +107,6 @@ export const AboutUs = () => {
       {/* Leadership */}
       <section className="section">
         <div className="container">
-          <SectionEyebrow>Leadership</SectionEyebrow>
           <h2>Meet William Hwang.</h2>
           <div className="about-founder">
             <img
@@ -154,7 +151,6 @@ export const AboutUs = () => {
       {/* CTA banner */}
       <section className="cta-banner">
         <div className="container cta-banner__inner">
-          <SectionEyebrow>Work With Us</SectionEyebrow>
           <h2>Start working with us.</h2>
           <p>
             Whether you&rsquo;re hiring or job hunting, the first conversation

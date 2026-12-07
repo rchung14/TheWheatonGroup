@@ -111,10 +111,6 @@
   color: var(--white);
 }
 
-.home-stats .eyebrow__rule {
-  background-color: var(--accent-gold);
-}
-
 .home-stats__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

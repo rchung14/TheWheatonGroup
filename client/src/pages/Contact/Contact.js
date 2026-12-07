@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import './Contact.css';
 import Seo from '../../components/Seo/Seo';
 import { API_BASE_URL } from '../../config';
-import SectionEyebrow from '../../components/SectionEyebrow/SectionEyebrow';
 import Button from '../../components/Button/Button';
 import Icon from '../../components/Icon/Icon';
 
@@ -85,7 +84,6 @@ export const Contact = () => {
       {/* Page hero - navy bar */}
       <section className="page-hero">
         <div className="container">
-          <SectionEyebrow>Success Starts Here</SectionEyebrow>
           <h1>Get in Touch.</h1>
           <p className="page-hero__breadcrumb">
             <Link to="/">Home</Link> / Contact
@@ -97,7 +95,6 @@ export const Contact = () => {
       <section className="section">
         <div className="container contact__grid">
           <div className="contact__form-col">
-            <SectionEyebrow>Contact Form</SectionEyebrow>
             <h2>Leave us a message. Let&rsquo;s get started.</h2>
 
             <form onSubmit={handleSubmit} className="contact__form">
@@ -197,7 +194,6 @@ export const Contact = () => {
           </div>
 
           <aside className="contact__info">
-            <SectionEyebrow>Direct Contact</SectionEyebrow>
             <h3>Prefer to reach out directly?</h3>
             <p>
               Tell us about the role you&rsquo;re hiring for or the opportunity

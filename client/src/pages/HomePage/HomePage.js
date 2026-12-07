@@ -1,10 +1,7 @@
-import { useEffect } from 'react';
 import './HomePage.css';
 import { Helmet } from 'react-helmet-async';
 import Seo from '../../components/Seo/Seo';
 import { Link } from 'react-router-dom';
-import { pingBackend } from '../../config';
-import SectionEyebrow from '../../components/SectionEyebrow/SectionEyebrow';
 import Button from '../../components/Button/Button';
 import Icon from '../../components/Icon/Icon';
 
@@ -43,11 +40,8 @@ const STATS = [
 ];
 
 export const HomePage = () => {
-  // Every homepage load wakes the Render backend (and Firebase via its "/" route).
-  useEffect(() => {
-    pingBackend();
-  }, []);
-
+  // The backend keep-alive ping lives in App.js now - it fires on every page
+  // load, not just this route.
   return (
     <main className="home">
       <Seo
@@ -114,7 +108,6 @@ export const HomePage = () => {
       <section className="section">
         <div className="container home-about__grid">
           <div className="home-about__copy">
-            <SectionEyebrow>Who We Are</SectionEyebrow>
             <h2>Your Trusted Talent Solutions Partner.</h2>
             <p>
               The Wheaton Group, LLC (TWG) helps you find a role that fits your
@@ -144,7 +137,6 @@ export const HomePage = () => {
       {/* Services preview - 2-up cards */}
       <section className="section section--off-white">
         <div className="container">
-          <SectionEyebrow>Talent Solutions</SectionEyebrow>
           <h2>Direct Placement and Contract Recruiting.</h2>
           <div className="home-services__grid">
             {SERVICES.map(({ icon, title, tag, body, linkText }) => (
@@ -169,7 +161,6 @@ export const HomePage = () => {
       {/* Who we serve - 2-up cards, employers vs. candidates */}
       <section className="section">
         <div className="container">
-          <SectionEyebrow>Who We Serve</SectionEyebrow>
           <h2>Built for Two Kinds of Search.</h2>
           <div className="home-services__grid">
             <div className="card home-service">
@@ -214,7 +205,6 @@ export const HomePage = () => {
       {/* Why TWG - 3 differentiators, dark proof-point band */}
       <section className="home-stats">
         <div className="container">
-          <SectionEyebrow>Why TWG</SectionEyebrow>
           <h2>Hiring Without the Risk.</h2>
           <div className="home-stats__grid">
             {STATS.map(({ value, label, body }) => (
@@ -231,7 +221,6 @@ export const HomePage = () => {
       {/* CTA banner */}
       <section className="cta-banner">
         <div className="container cta-banner__inner">
-          <SectionEyebrow>Get Started</SectionEyebrow>
           <h2>Ready to find the right fit?</h2>
           <p>
             Tell us about the role you need to fill, and we'll handle the rest.

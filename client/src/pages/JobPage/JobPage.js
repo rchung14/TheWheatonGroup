@@ -4,7 +4,6 @@ import Seo from "../../components/Seo/Seo";
 import NotFound from "../NotFound/NotFound";
 import "./JobPage.css";
 import { API_BASE_URL } from "../../config";
-import SectionEyebrow from "../../components/SectionEyebrow/SectionEyebrow";
 import Button from "../../components/Button/Button";
 import Icon from "../../components/Icon/Icon";
 
@@ -185,15 +184,20 @@ const JobPage = () => {
         title={`${job.jobTitle} | Careers | The Wheaton Group, LLC`}
         description={metaDescription}
       />
+      {/* JSON.stringify does not escape "</script>", and our CSP allows
+          'unsafe-inline' scripts (CRA's webpack runtime needs it), so an
+          unescaped "<" in job data could close this tag and execute. Escaping
+          "<" keeps the JSON valid while making a breakout impossible. */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jobPostingSchema).replace(/</g, '\\u003c'),
+        }}
       />
 
       {/* Page hero - navy bar */}
       <section className="page-hero">
         <div className="container">
-          <SectionEyebrow>Open Role</SectionEyebrow>
           <h1>{job.jobTitle}</h1>
           <p className="page-hero__breadcrumb">
             <Link to="/">Home</Link> / <Link to="/careers">Careers</Link> /{" "}
@@ -223,8 +227,7 @@ const JobPage = () => {
 
       {/* Description */}
       <section className="section">
-        <div className="container jobpage-body">
-          <SectionEyebrow>The Role</SectionEyebrow>
+        <div className="container container--measure jobpage-body">
           <h2>Job Description</h2>
           <p>{job.description || "No description provided."}</p>
 
@@ -239,8 +242,7 @@ const JobPage = () => {
 
       {/* Apply form */}
       <section className="section section--off-white">
-        <div className="container jobpage-body">
-          <SectionEyebrow>Apply</SectionEyebrow>
+        <div className="container container--measure jobpage-body">
           <h2>Apply for this Job.</h2>
           <form onSubmit={handleSubmit} className="jobpage-form">
             {/* Honeypot - hidden from humans, catches naive bots */}

@@ -5,6 +5,7 @@ import Footer from './components/Footer/Footer';
 import ScrollToTop from './components/ScrollToTop/ScrollToTop';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import { Analytics } from "@vercel/analytics/react";
+import { pingBackend } from './config';
 
 // pages
 import HomePage from './pages/HomePage/HomePage';
@@ -93,7 +94,27 @@ export const AppRoutes = () => (
   </>
 );
 
+// Wake the Render free-tier backend (and, via its "/" route, Firebase) once
+// per page load, whatever route the visitor landed on - someone arriving
+// straight on /about or /services would otherwise hit a cold instance the
+// moment they reach /careers or /contact. Lives here rather than in AppRoutes
+// because AppRoutes is also rendered by scripts/prerender.js at build time.
+// Waits for window load for the same reason DeferredAnalytics does: it's an
+// invisible background request that shouldn't share bandwidth with LCP.
+const useBackendKeepAlive = () => {
+  useEffect(() => {
+    if (document.readyState === 'complete') {
+      pingBackend();
+      return;
+    }
+    window.addEventListener('load', pingBackend, { once: true });
+    return () => window.removeEventListener('load', pingBackend);
+  }, []);
+};
+
 const App = () => {
+  useBackendKeepAlive();
+
   return (
     <Router>
       <AppRoutes />

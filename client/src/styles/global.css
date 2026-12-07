@@ -187,6 +187,13 @@ a:focus-visible, button:focus-visible {
   padding-right: var(--sp-3);
 }
 
+/* Article-width copy inside a full-width container. Caps the measure of each
+   child instead of narrowing the container itself, so the text keeps the same
+   left gutter as every other section rather than re-centering on the page. */
+.container--measure > * {
+  max-width: var(--container-text);
+}
+
 .section {
   padding-top: var(--sp-12);
   padding-bottom: var(--sp-12);
